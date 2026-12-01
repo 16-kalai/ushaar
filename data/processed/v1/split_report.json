@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "input": 6726,
+    "known_bad_removed": 75,
+    "near_duplicates_removed": 8,
+    "train": 5961,
+    "dev": 682
+  },
+  "by_split": {
+    "train": {
+      "verdict": {
+        "scam": 1869,
+        "safe": 3839,
+        "suspicious": 253
+      },
+      "lang": {
+        "en": 1451,
+        "hi": 870,
+        "hi-Latn": 1234,
+        "mixed": 700,
+        "ta": 807,
+        "ta-Latn": 899
+      }
+    },
+    "dev": {
+      "verdict": {
+        "scam": 210,
+        "safe": 447,
+        "suspicious": 25
+      },
+      "lang": {
+        "en": 155,
+        "hi": 112,
+        "hi-Latn": 137,
+        "mixed": 87,
+        "ta": 109,
+        "ta-Latn": 82
+      }
+    }
+  }
+}

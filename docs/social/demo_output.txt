@@ -1,0 +1,12 @@
+<sender>+91 98XXXXXX10 (personal mobile number)</sender>
+<msg>Dear customer your SBI account will be blocked today. Update PAN now: sbi-kyc.top/u</msg>
+<link>domain=sbi-kyc.top; lookalike=sbi.co.in; odd_domain</link>
+
+<sender>+91 98XXXXXX10 (personal mobile number)</sender>
+<msg>INDIA POST: Your parcel is held. Update address https://indiapost-in.vercel.app/track</msg>
+<link>domain=indiapost-in.vercel.app; lookalike=indiapost.gov.in; odd_domain</link>
+
+<sender>VM-HDFCBK-S (registered header; dlt=S)</sender>
+<msg>Rs 2000 debited from a/c XX1234. Not you? Visit hdfcbank.com</msg>
+<link>domain=hdfcbank.com; official=HDFC Bank</link>
+

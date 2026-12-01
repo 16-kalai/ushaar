@@ -1,0 +1,14 @@
+{"url": "sbi-kyc.top/u", "prompt": "domain=sbi-kyc.top; lookalike=sbi.co.in; odd_domain"}
+{"url": "https://www.hdfcbank.com/personal", "prompt": "domain=hdfcbank.com; official=HDFC Bank"}
+{"url": "hdfcbamk.com", "prompt": "domain=hdfcbamk.com; lookalike=hdfcbank.com"}
+{"url": "1cicibank.com", "prompt": "domain=1cicibank.com; lookalike=icicibank.com"}
+{"url": "paytrn.in", "prompt": "domain=paytrn.in; lookalike=paytm.com"}
+{"url": "https://xn--hdfcbnk-4nf.com/x", "prompt": "domain=xn--hdfcbnk-4nf.com; lookalike=hdfcbank.com; punycode"}
+{"url": "indiapost-in.vercel.app/track", "prompt": "domain=indiapost-in.vercel.app; lookalike=indiapost.gov.in; odd_domain"}
+{"url": "http://bit.ly/3abc", "prompt": "domain=bit.ly; shortener"}
+{"url": "http://192.168.0.1/a.apk", "prompt": "domain=192.168.0.1; odd_domain; apk"}
+{"url": "onlinesbi.sbi", "prompt": "domain=onlinesbi.sbi; official=SBI; registry=sbi"}
+{"url": "https://www.incometax.gov.in/iec", "prompt": "domain=incometax.gov.in; official=Income Tax; registry=gov.in"}
+{"url": "https://anybank.bank.in/x", "prompt": "domain=anybank.bank.in; registry=bank.in"}
+{"url": "echallan-parivahan.live", "prompt": "domain=echallan-parivahan.live; lookalike=parivahan.gov.in; odd_domain"}
+{"url": "example.com", "prompt": "domain=example.com"}

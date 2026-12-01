@@ -1,0 +1,34 @@
+# Official domains of brands that scammers commonly imitate in Indian SMS.
+# `tokens` are what a lookalike domain tends to contain. Keep tokens >= 3 chars.
+# Review quarterly; add brands seen in the benchmark's `other_scam` bucket.
+version: 1
+brands:
+  - {name: SBI,            domains: [sbi.co.in, onlinesbi.sbi, sbi, sbicard.com, yonosbi.sbi], tokens: [sbi, yono]}
+  - {name: HDFC Bank,      domains: [hdfcbank.com, hdfc.bank.in, hdfcbank.bank.in], tokens: [hdfc]}
+  - {name: ICICI Bank,     domains: [icicibank.com, icici.bank.in], tokens: [icici]}
+  - {name: Axis Bank,      domains: [axisbank.com, axis.bank.in], tokens: [axisbank, axis-bank]}
+  - {name: Kotak,          domains: [kotak.com, kotak.bank.in], tokens: [kotak]}
+  - {name: PNB,            domains: [pnbindia.in, pnb.bank.in], tokens: [pnb]}
+  - {name: Bank of Baroda, domains: [bankofbaroda.in, bankofbaroda.com, bob.bank.in], tokens: [bankofbaroda, barodabank]}
+  - {name: Canara Bank,    domains: [canarabank.com, canarabank.bank.in], tokens: [canara]}
+  - {name: Union Bank,     domains: [unionbankofindia.co.in, unionbankofindia.bank.in], tokens: [unionbank]}
+  - {name: Indian Bank,    domains: [indianbank.in, indianbank.bank.in], tokens: [indianbank]}
+  - {name: IOB,            domains: [iob.in, iob.bank.in], tokens: [iob]}
+  - {name: Paytm,          domains: [paytm.com, paytmbank.com], tokens: [paytm]}
+  - {name: PhonePe,        domains: [phonepe.com], tokens: [phonepe]}
+  - {name: Amazon,         domains: [amazon.in, amazon.com, amzn.in, amzn.to], tokens: [amazon]}
+  - {name: Flipkart,       domains: [flipkart.com, fkrt.it], tokens: [flipkart]}
+  - {name: India Post,     domains: [indiapost.gov.in], tokens: [indiapost, india-post, indpost]}
+  - {name: Income Tax,     domains: [incometax.gov.in, incometaxindia.gov.in], tokens: [incometax, itrefund]}
+  - {name: UIDAI,          domains: [uidai.gov.in, myaadhaar.uidai.gov.in], tokens: [uidai, aadhaar, aadhar]}
+  - {name: Parivahan,      domains: [parivahan.gov.in], tokens: [parivahan, echallan, e-challan]}
+  - {name: NPCI,           domains: [npci.org.in, bhimupi.org.in], tokens: [npci]}
+  - {name: Jio,            domains: [jio.com], tokens: [myjio]}
+  - {name: Airtel,         domains: [airtel.in, airtel.com], tokens: [airtel]}
+  - {name: Vi,             domains: [myvi.in], tokens: [myvi]}
+  - {name: BSNL,           domains: [bsnl.co.in, bsnl.in], tokens: [bsnl]}
+  - {name: TNEB/TANGEDCO,  domains: [tnebltd.gov.in, tangedco.gov.in, tnpdcl.org], tokens: [tneb, tangedco]}
+  - {name: IRCTC,          domains: [irctc.co.in], tokens: [irctc]}
+  - {name: EPFO,           domains: [epfindia.gov.in], tokens: [epfo, epfindia]}
+  - {name: LIC,            domains: [licindia.in], tokens: [licindia]}
+  - {name: Cybercrime,     domains: [cybercrime.gov.in, sancharsaathi.gov.in], tokens: [cybercrime]}

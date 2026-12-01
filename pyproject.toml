@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shield"
+version = "0.1.0"
+description = "On-device Indian-language SMS scam detector: data, training, evaluation."
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "adaption==0.20.0",
+  "pydantic>=2.6,<3",
+  "pyyaml>=6",
+  "tldextract>=5.1",
+  "rapidfuzz>=3.6",
+  "idna>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+# Baselines for evaluation only; the phone app never needs these.
+eval = ["scikit-learn>=1.3,<1.7"]
+
+[tool.setuptools.packages.find]
+include = ["shield*"]
+
+[tool.setuptools.package-data]
+shield = ["resources/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]  # keep typing.Optional/List for py3.9
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "RUF001", "S311", "E501"]
+# The confusables table is intentionally full of look-alike characters.
+"shield/link_features.py" = ["RUF001", "RUF003", "SIM905"]
+# Data tables read best one entry per line; seeded RNG is for reproducible data, not crypto.
+"pipelines/datagen/*" = ["E501", "RUF005", "S311", "SIM905"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["tldextract.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

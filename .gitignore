@@ -1,0 +1,39 @@
+# Secrets: never commit keys
+.env
+.env.*
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Data: real messages are personal data and never go to git.
+data/raw/
+data/interim/
+data/benchmark/*.jsonl
+!data/benchmark/README.md
+# Review sheets reproduce the benchmark text, so they stay out of git like the benchmark.
+data/benchmark/*.md
+!data/benchmark/README.md
+data/processed/*.jsonl
+data/processed/**/*.jsonl
+# Model outputs (will include real benchmark messages); reports are fine to commit.
+data/eval/**/predictions.jsonl
+
+# Credit ledger is local state (it holds dataset ids, not secrets)
+ledger/*.jsonl
+ledger/datasets.json
+
+# Model artefacts
+*.gguf
+*.safetensors
+*.tgz
+
+.DS_Store

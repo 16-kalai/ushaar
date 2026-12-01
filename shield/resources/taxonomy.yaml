@@ -1,0 +1,61 @@
+# Taxonomy v1 (27 Nov 2026). The single source of truth for labels.
+# Changing an id is a breaking change: bump `version` and re-export the model.
+version: 1
+
+verdicts:
+  scam: "Clearly a scam. Do not act on it."
+  suspicious: "Has scam signs but is not certain. Verify through an official channel."
+  safe: "Looks safe. (Never shown to users as 'genuine': we cannot prove who sent it.)"
+
+# kind: scam -> allowed with verdict scam/suspicious; legit -> allowed only with verdict safe.
+categories:
+  # ---- scam types ----
+  fake_kyc:            {kind: scam,  desc: "Bank/wallet KYC, PAN or Aadhaar 'update or your account is blocked'"}
+  utility_disconnect:  {kind: scam,  desc: "Electricity/gas/water will be cut tonight, call this officer or pay now"}
+  parcel_delivery:     {kind: scam,  desc: "India Post/courier: parcel held, pay fee or update address via link"}
+  traffic_challan:     {kind: scam,  desc: "Fake e-challan / RTO fine link or APK"}
+  reward_points:       {kind: scam,  desc: "Bank/card reward points expiring, redeem via link or APK"}
+  fake_govt_scheme:    {kind: scam,  desc: "Free recharge, PM yojana, subsidy or cash scheme that does not exist"}
+  lottery_prize:       {kind: scam,  desc: "You won a lottery, KBC prize, lucky draw or gift"}
+  job_task:            {kind: scam,  desc: "Part-time job, like/review tasks, work-from-home earning offers"}
+  loan_offer:          {kind: scam,  desc: "Pre-approved instant loan from an unregistered lender or app"}
+  investment_trading:  {kind: scam,  desc: "Stock tips, IPO, crypto or trading group with guaranteed returns"}
+  tax_refund:          {kind: scam,  desc: "Income-tax or GST refund pending, verify via link"}
+  sim_telecom_block:   {kind: scam,  desc: "SIM or mobile number will be blocked by TRAI/DoT/operator"}
+  legal_threat:        {kind: scam,  desc: "Police/CBI/court/customs case, 'digital arrest', pay to settle"}
+  otp_account_takeover: {kind: scam, desc: "Asks to share OTP/PIN or claims an OTP was sent by mistake"}
+  impersonation_personal: {kind: scam, desc: "Friend/family/boss on a new number asking for money urgently"}
+  upi_collect_refund:  {kind: scam,  desc: "Refund/cashback that needs your UPI PIN or a collect request"}
+  other_scam:          {kind: scam,  desc: "A scam that fits no type above (log it: candidate new type)"}
+
+  # ---- legitimate hard negatives (the false-alarm test) ----
+  bank_transaction:    {kind: legit, desc: "Debit/credit/balance alert from a registered bank sender"}
+  otp_genuine:         {kind: legit, desc: "Real OTP message with 'do not share' wording, no link to enter it"}
+  bank_marketing:      {kind: legit, desc: "Real bank/card/loan marketing from a registered sender"}
+  delivery_update:     {kind: legit, desc: "Real order/shipping update from a known service"}
+  utility_bill:        {kind: legit, desc: "Real bill or due-date reminder from a utility"}
+  govt_info:           {kind: legit, desc: "Real government message (e.g. -G sender, scheme credit, alerts)"}
+  telecom_service:     {kind: legit, desc: "Real operator recharge, data-usage or plan message"}
+  commercial_promo:    {kind: legit, desc: "Real shop/brand promotion, even if pushy (marketing is not fraud)"}
+  personal_chat:       {kind: legit, desc: "Normal personal message"}
+  appointment_reminder: {kind: legit, desc: "Doctor, school, service appointment or reminder"}
+  other_safe:          {kind: legit, desc: "Safe message that fits no type above"}
+
+# Red-flag codes (`f`). The app shows a fixed, native-checked sentence for each code.
+flags:
+  urgency:                "Pushes you to act within minutes or hours"
+  block_or_cut_threat:    "Threatens to block, cut or suspend something"
+  lookalike_link:         "Link imitates a real brand's website"
+  shortened_link:         "Link is shortened, hiding where it goes"
+  odd_domain:             "Link uses an unusual web ending or free hosting"
+  apk_download:           "Asks you to install an app file (APK)"
+  asks_personal_data:     "Asks for KYC, PAN, Aadhaar, card or bank details"
+  asks_otp_or_pin:        "Asks for an OTP, PIN or password"
+  asks_payment:           "Asks you to pay a fee, fine or charge"
+  too_good_to_be_true:    "Offers a prize, free money or unrealistic returns"
+  personal_number_sender: "Claims to be an organisation but comes from a personal number"
+  impersonates_authority: "Pretends to be a bank, government, police or company"
+  call_or_whatsapp_number: "Asks you to call or WhatsApp a personal number"
+  remote_access_app:      "Asks you to install a screen-sharing app (AnyDesk, TeamViewer)"
+  unsolicited_income:     "Offers a job or income you never applied for"
+  receive_needs_pin:      "Says you must enter your PIN to receive money"
