@@ -1,0 +1,445 @@
+{
+  "name": "rules",
+  "split": "challenge2",
+  "predictor": "rules",
+  "data": "data/benchmark/challenge_v2.jsonl",
+  "n": 227,
+  "overall": {
+    "valid_rate": 1.0,
+    "usable_rate": 1.0,
+    "verdict_accuracy": 0.4933920704845815,
+    "warn_accuracy": 0.5726872246696035,
+    "precision": 0.5428571428571428,
+    "recall": 0.36893203883495146,
+    "warn_f1": 0.43930635838150295,
+    "false_alarm_rate": 0.25806451612903225
+  },
+  "ci95": {
+    "warn_f1": [
+      0.34782608695652173,
+      0.5297297297297298
+    ],
+    "recall": [
+      0.2777777777777778,
+      0.4594594594594595
+    ],
+    "false_alarm_rate": [
+      0.17829457364341086,
+      0.33088235294117646
+    ],
+    "verdict_accuracy": [
+      0.43171806167400884,
+      0.5594713656387665
+    ]
+  },
+  "scam_type_accuracy": 0.0,
+  "flags": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "twins": {
+    "pairs": 0,
+    "pair_accuracy": null
+  },
+  "confusion": {
+    "scam": {
+      "scam": 20,
+      "suspicious": 18,
+      "safe": 65,
+      "invalid": 0
+    },
+    "suspicious": {
+      "scam": 0,
+      "suspicious": 0,
+      "safe": 0,
+      "invalid": 0
+    },
+    "safe": {
+      "scam": 32,
+      "suspicious": 0,
+      "safe": 92,
+      "invalid": 0
+    }
+  },
+  "by_lang": {
+    "en": {
+      "n": 40,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5,
+      "warn_accuracy": 0.575,
+      "precision": 0.5,
+      "recall": 0.35294117647058826,
+      "warn_f1": 0.41379310344827586,
+      "false_alarm_rate": 0.2608695652173913
+    },
+    "hi": {
+      "n": 41,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5121951219512195,
+      "warn_accuracy": 0.5365853658536586,
+      "precision": 0.45454545454545453,
+      "recall": 0.2777777777777778,
+      "warn_f1": 0.3448275862068966,
+      "false_alarm_rate": 0.2608695652173913
+    },
+    "hi-Latn": {
+      "n": 42,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5,
+      "warn_accuracy": 0.5714285714285714,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "warn_f1": 0.4,
+      "false_alarm_rate": 0.25
+    },
+    "mixed": {
+      "n": 27,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.4444444444444444,
+      "warn_accuracy": 0.5555555555555556,
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "warn_f1": 0.5,
+      "false_alarm_rate": 0.25
+    },
+    "ta": {
+      "n": 42,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5238095238095238,
+      "warn_accuracy": 0.6190476190476191,
+      "precision": 0.5714285714285714,
+      "recall": 0.4444444444444444,
+      "warn_f1": 0.5,
+      "false_alarm_rate": 0.25
+    },
+    "ta-Latn": {
+      "n": 35,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.45714285714285713,
+      "warn_accuracy": 0.5714285714285714,
+      "precision": 0.5833333333333334,
+      "recall": 0.4117647058823529,
+      "warn_f1": 0.4827586206896552,
+      "false_alarm_rate": 0.2777777777777778
+    }
+  },
+  "by_category": {
+    "appointment_reminder": {
+      "n": 14,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "bank_marketing": {
+      "n": 15,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.4,
+      "warn_accuracy": 0.4,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.6
+    },
+    "bank_transaction": {
+      "n": 15,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "commercial_promo": {
+      "n": 8,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 1.0
+    },
+    "delivery_update": {
+      "n": 21,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5238095238095238,
+      "warn_accuracy": 0.5238095238095238,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.47619047619047616
+    },
+    "fake_kyc": {
+      "n": 15,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.2,
+      "warn_accuracy": 0.4,
+      "precision": 1.0,
+      "recall": 0.4,
+      "warn_f1": 0.5714285714285715,
+      "false_alarm_rate": null
+    },
+    "govt_info": {
+      "n": 18,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "impersonation_personal": {
+      "n": 4,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "warn_f1": null,
+      "false_alarm_rate": null
+    },
+    "job_task": {
+      "n": 7,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "warn_f1": null,
+      "false_alarm_rate": null
+    },
+    "legal_threat": {
+      "n": 5,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "warn_f1": null,
+      "false_alarm_rate": null
+    },
+    "loan_offer": {
+      "n": 6,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5,
+      "warn_accuracy": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "warn_f1": 0.6666666666666666,
+      "false_alarm_rate": null
+    },
+    "otp_account_takeover": {
+      "n": 17,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.35294117647058826,
+      "precision": 1.0,
+      "recall": 0.35294117647058826,
+      "warn_f1": 0.5217391304347826,
+      "false_alarm_rate": null
+    },
+    "otp_genuine": {
+      "n": 14,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "parcel_delivery": {
+      "n": 6,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.3333333333333333,
+      "warn_accuracy": 0.3333333333333333,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "warn_f1": 0.5,
+      "false_alarm_rate": null
+    },
+    "personal_chat": {
+      "n": 10,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "reward_points": {
+      "n": 10,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.3,
+      "warn_accuracy": 0.8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "warn_f1": 0.888888888888889,
+      "false_alarm_rate": null
+    },
+    "tax_refund": {
+      "n": 5,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.8,
+      "warn_accuracy": 0.8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "warn_f1": 0.888888888888889,
+      "false_alarm_rate": null
+    },
+    "telecom_service": {
+      "n": 5,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 1.0
+    },
+    "upi_collect_refund": {
+      "n": 21,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.23809523809523808,
+      "warn_accuracy": 0.42857142857142855,
+      "precision": 1.0,
+      "recall": 0.42857142857142855,
+      "warn_f1": 0.6,
+      "false_alarm_rate": null
+    },
+    "utility_bill": {
+      "n": 4,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "utility_disconnect": {
+      "n": 7,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "warn_f1": null,
+      "false_alarm_rate": null
+    }
+  },
+  "by_slice": {
+    "alarming_genuine": {
+      "n": 25,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "calm_scam": {
+      "n": 31,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.6451612903225806,
+      "warn_accuracy": 0.6451612903225806,
+      "precision": 1.0,
+      "recall": 0.6451612903225806,
+      "warn_f1": 0.7843137254901961,
+      "false_alarm_rate": null
+    },
+    "forwarded_genuine": {
+      "n": 32,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "no_link_scam": {
+      "n": 36,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "warn_f1": null,
+      "false_alarm_rate": null
+    },
+    "official_link_scam": {
+      "n": 36,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "warn_f1": 0.6666666666666666,
+      "false_alarm_rate": null
+    },
+    "personal_genuine": {
+      "n": 35,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 1.0,
+      "warn_accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.0
+    },
+    "shortlink_genuine": {
+      "n": 32,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.0,
+      "warn_accuracy": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 1.0
+    }
+  }
+}

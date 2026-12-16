@@ -6,6 +6,7 @@
   "n": 249,
   "overall": {
     "valid_rate": 1.0,
+    "usable_rate": 1.0,
     "verdict_accuracy": 0.5662650602409639,
     "warn_accuracy": 0.5662650602409639,
     "precision": null,
@@ -65,6 +66,7 @@
     "en": {
       "n": 42,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5714285714285714,
       "warn_accuracy": 0.5714285714285714,
       "precision": null,
@@ -75,6 +77,7 @@
     "hi": {
       "n": 42,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5714285714285714,
       "warn_accuracy": 0.5714285714285714,
       "precision": null,
@@ -85,6 +88,7 @@
     "hi-Latn": {
       "n": 42,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5714285714285714,
       "warn_accuracy": 0.5714285714285714,
       "precision": null,
@@ -95,6 +99,7 @@
     "mixed": {
       "n": 42,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5714285714285714,
       "warn_accuracy": 0.5714285714285714,
       "precision": null,
@@ -105,6 +110,7 @@
     "ta": {
       "n": 39,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5384615384615384,
       "warn_accuracy": 0.5384615384615384,
       "precision": null,
@@ -115,6 +121,7 @@
     "ta-Latn": {
       "n": 42,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.5714285714285714,
       "warn_accuracy": 0.5714285714285714,
       "precision": null,
@@ -127,6 +134,7 @@
     "appointment_reminder": {
       "n": 10,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -137,6 +145,7 @@
     "bank_marketing": {
       "n": 13,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -147,6 +156,7 @@
     "bank_transaction": {
       "n": 19,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -157,6 +167,7 @@
     "commercial_promo": {
       "n": 11,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -167,6 +178,7 @@
     "delivery_update": {
       "n": 17,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -177,6 +189,7 @@
     "fake_kyc": {
       "n": 18,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -187,6 +200,7 @@
     "govt_info": {
       "n": 15,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -197,6 +211,7 @@
     "impersonation_personal": {
       "n": 8,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -207,6 +222,7 @@
     "job_task": {
       "n": 9,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -217,6 +233,7 @@
     "legal_threat": {
       "n": 4,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -227,6 +244,7 @@
     "loan_offer": {
       "n": 2,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -237,6 +255,7 @@
     "otp_account_takeover": {
       "n": 11,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -247,6 +266,7 @@
     "otp_genuine": {
       "n": 22,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -257,6 +277,7 @@
     "parcel_delivery": {
       "n": 7,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -267,6 +288,7 @@
     "personal_chat": {
       "n": 15,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -277,6 +299,7 @@
     "reward_points": {
       "n": 14,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -287,6 +310,7 @@
     "tax_refund": {
       "n": 9,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -297,6 +321,7 @@
     "telecom_service": {
       "n": 9,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -307,6 +332,7 @@
     "upi_collect_refund": {
       "n": 19,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -317,6 +343,7 @@
     "utility_bill": {
       "n": 10,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -327,6 +354,7 @@
     "utility_disconnect": {
       "n": 7,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -339,6 +367,7 @@
     "alarming_genuine": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -349,6 +378,7 @@
     "calm_scam": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -359,6 +389,7 @@
     "forwarded_genuine": {
       "n": 33,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -369,6 +400,7 @@
     "no_link_scam": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -379,6 +411,7 @@
     "official_link_scam": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 0.0,
       "warn_accuracy": 0.0,
       "precision": null,
@@ -389,6 +422,7 @@
     "personal_genuine": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,
@@ -399,6 +433,7 @@
     "shortlink_genuine": {
       "n": 36,
       "valid_rate": 1.0,
+      "usable_rate": 1.0,
       "verdict_accuracy": 1.0,
       "warn_accuracy": 1.0,
       "precision": null,

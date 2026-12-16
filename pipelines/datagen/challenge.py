@@ -56,6 +56,9 @@ STAGE = "evals"
 OUT = Path("data/benchmark/challenge_v1.jsonl")
 REVIEW = Path("data/benchmark/challenge_v1_review.md")
 SEED = 2026
+# Models that wrote or checked TRAINING data. A test set written by them would reward
+# a model for matching their style, so the CLI refuses them as writers.
+TRAINING_MODELS = frozenset({"qwen3.5-397b", "deepseek-v4-flash"})
 
 
 @dataclass(frozen=True)
@@ -283,11 +286,11 @@ def to_row(
     }
 
 
-def estimate(specs: Sequence[ChallengeSpec], batch: int = 6) -> float:
+def estimate(specs: Sequence[ChallengeSpec], batch: int = 6, writer: str = WRITER) -> float:
     n_batches = -(-len(specs) // batch)
     w_in = n_batches * (len(writer_instructions()) + 2500) // 2
     c_in = n_batches * (len(CHECKER_INSTRUCTIONS) + batch * 500) // 2
-    return cost(WRITER, w_in, n_batches * 6000) + cost(CHECKER, c_in, n_batches * 600)
+    return cost(writer, w_in, n_batches * 6000) + cost(CHECKER, c_in, n_batches * 600)
 
 
 def _batches(specs: Sequence[ChallengeSpec], size: int) -> List[List[ChallengeSpec]]:
@@ -303,13 +306,13 @@ def _batches(specs: Sequence[ChallengeSpec], size: int) -> List[List[ChallengeSp
 
 
 def run(specs: Sequence[ChallengeSpec], llm: HostedLLM, workers: int = 4, batch: int = 6,
-        retries: int = 1) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:  # fmt: skip
+        retries: int = 1, writer: str = WRITER) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:  # fmt: skip
     stats: Dict[str, int] = {}
     done: Dict[str, Dict[str, str]] = {}
 
     def write(group: List[ChallengeSpec], attempt: int) -> None:
         try:
-            res = llm.complete(WRITER, writer_instructions(), batch_prompt(group),
+            res = llm.complete(writer, writer_instructions(), batch_prompt(group),
                                temperature=0.9 if attempt == 0 else 1.0, max_output_tokens=6000)  # fmt: skip
         except Exception as e:  # keep going; the retry pass picks these up
             print(f"[writer] {type(e).__name__}", file=sys.stderr)
@@ -383,16 +386,27 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--langs", help="comma-separated subset, for a pilot")
     p.add_argument("--slices", help="comma-separated subset, for a pilot")
     p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--writer", default=WRITER)
+    p.add_argument("--seed", type=int, default=SEED, help="new seed = new messages (e.g. for v2)")
+    p.add_argument(
+        "--overwrite", action="store_true", help="replace an existing (maybe reviewed) set"
+    )
     p.add_argument("--confirm", action="store_true")
     args = p.parse_args(argv)
 
-    specs = build_specs(args.per_cell)
+    if args.writer in TRAINING_MODELS:
+        p.error(
+            f"{args.writer} wrote or checked training data; a test set needs an independent writer"
+        )
+    if args.confirm and args.out.exists() and not args.overwrite:
+        p.error(f"{args.out} exists and may hold human review; pass --overwrite to replace it")
+    specs = build_specs(args.per_cell, args.seed)
     if args.langs:
         specs = [s for s in specs if s.lang in args.langs.split(",")]
     if args.slices:
         specs = [s for s in specs if s.slice in args.slices.split(",")]
     print(
-        f"{len(specs)} specs; estimated at most {estimate(specs):.3f} credits ({WRITER} + {CHECKER})"
+        f"{len(specs)} specs; estimated at most {estimate(specs, writer=args.writer):.3f} credits ({args.writer} + {CHECKER})"
     )
     if not args.confirm:
         print("dry run: add --confirm to generate")
@@ -400,7 +414,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     from shield.adaption_ops import get_client
 
-    rows, stats = run(specs, HostedLLM(get_client(), stage=STAGE))
+    rows, stats = run(specs, HostedLLM(get_client(), stage=STAGE), writer=args.writer)
+    for r in rows:
+        r["writer"], r["seed"] = args.writer, args.seed
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as f:
         for r in rows:

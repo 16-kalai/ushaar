@@ -228,7 +228,8 @@ def summary_line(rep: Dict[str, Any]) -> str:
     return (
         f"{rep['name']}: warn F1 {_pct(o['warn_f1'])} [{_pct(ci[0])}-{_pct(ci[1])}], "
         f"recall {_pct(o['recall'])}, false alarms {_pct(o['false_alarm_rate'])}, "
-        f"verdict acc {_pct(o['verdict_accuracy'])}, valid {_pct(o['valid_rate'])}, "
+        f"verdict acc {_pct(o['verdict_accuracy'])}, valid {_pct(o['valid_rate'])} "
+        f"(usable {_pct(o.get('usable_rate'))}), "
         f"twin pairs {_pct(rep['twins']['pair_accuracy'])}"
     )
 
@@ -240,7 +241,8 @@ def table(split: str) -> str:
     reps.sort(key=lambda r: -(r["overall"]["warn_f1"] or 0))
     langs = sorted({lang for r in reps for lang in r["by_lang"]})
     head = ["Model", "Warn F1 (95% CI)", "Scams caught", "False alarms", "Verdict acc",
-            "Valid JSON", "Twin pairs", *[f"F1 {lang}" for lang in langs]]  # fmt: skip
+            "Valid JSON (strict)",
+        "Usable by app", "Twin pairs", *[f"F1 {lang}" for lang in langs]]  # fmt: skip
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in reps:
         o, ci = r["overall"], r["ci95"]["warn_f1"]
@@ -251,6 +253,7 @@ def table(split: str) -> str:
             _pct(o["false_alarm_rate"]),
             _pct(o["verdict_accuracy"]),
             _pct(o["valid_rate"]),
+            _pct(o.get("usable_rate")),
             _pct(r["twins"]["pair_accuracy"]),
             *[_pct(r["by_lang"].get(lang, {}).get("warn_f1")) for lang in langs],
         ]

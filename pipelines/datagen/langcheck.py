@@ -8,6 +8,7 @@ scam checker does not notice that, so language is checked here instead.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 _TAMIL = re.compile("[\u0b80-\u0bff]")
 _DEVANAGARI = re.compile("[\u0900-\u097f]")
@@ -190,7 +191,24 @@ def _roman_hits(text: str, lexicon: frozenset[str]) -> int:
     return sum(1 for w in _WORD.findall(text.lower()) if w in lexicon)
 
 
+_ALLOWED_SCRIPTS = ("LATIN", "DEVANAGARI", "TAMIL")
+
+
+def foreign_script(text: str) -> bool:
+    """True if any letter belongs to a script none of our languages uses.
+
+    Caught in the challenge-v2 pilot: a writer produced Tamil with Korean, Hebrew and
+    Arabic letters mixed in, which still passed the "mostly Tamil" share test.
+    """
+    for ch in text:
+        if ch.isalpha() and not unicodedata.name(ch, "").startswith(_ALLOWED_SCRIPTS):
+            return True
+    return False
+
+
 def language_ok(lang: str, text: str) -> bool:
+    if foreign_script(text):
+        return False
     if lang in NATIVE:
         # Brand names, amounts and links stay in Latin, so require a clear majority, not 100%.
         return _ratio(NATIVE[lang], text) >= 0.5

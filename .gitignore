@@ -5,6 +5,7 @@
 
 # Python
 .venv/
+.venv-infer/
 __pycache__/
 *.pyc
 .mypy_cache/
@@ -26,6 +27,7 @@ data/processed/*.jsonl
 data/processed/**/*.jsonl
 # Model outputs (will include real benchmark messages); reports are fine to commit.
 data/eval/**/predictions.jsonl
+data/eval/raw/
 
 # Credit ledger is local state (it holds dataset ids, not secrets)
 ledger/*.jsonl
@@ -37,3 +39,6 @@ ledger/datasets.json
 *.tgz
 
 .DS_Store
+
+# Downloaded model artefacts (adapters, merged weights, GGUF)
+release/

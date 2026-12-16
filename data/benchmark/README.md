@@ -42,6 +42,20 @@ python -m pipelines.evaluate run --predictor tfidf --split challenge --data data
 python -m pipelines.evaluate table --split challenge
 ```
 
+## 1b. Challenge set v2 (`challenge_v2.jsonl`), the untouched synthetic test
+
+Built on 1 Dec 2026 after challenge v1 had been used to diagnose run A (so v1 counts as
+"seen"). Same seven slices, new seed (2027), new messages, and writers used nowhere else:
+`nemotron-SEA-LION-v4.8-120b-a12b` for en, hi, hi-Latn, ta-Latn and mixed, and
+`glm-5.3-flash` for Tamil script (Nemotron's Tamil was garbled in the pilot). 227 messages;
+no overlap with challenge v1 or with training data. 33 rows `needs_review`.
+
+Honest limit: training set v2 added rows of the same slice *types* (short-link genuine,
+official-link scams, calm scams), written by the training writer. So both challenge sets
+now test generalisation across writers and wording, not to unseen kinds of message.
+TF-IDF retrained on v2 data scores 94% warn F1 on challenge v2. The deciding test is the
+real benchmark below, which no model or design decision has touched.
+
 ## 2. Real benchmark (`real_v1.jsonl`), collecting now
 
 Scam and genuine SMS that people actually received, shared as screenshots with names and

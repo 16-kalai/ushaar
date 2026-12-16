@@ -6,8 +6,11 @@ What the numbers mean for a user:
 - recall: share of scam messages the app warns about (missed scams cost money).
 - false_alarm_rate: share of genuine messages it wrongly warns about (too many and
   people turn the app off).
-- valid_rate: share of outputs that are exactly one valid verdict. An invalid output
-  counts as "no warning", the worst case for the user, never as a lucky guess.
+- Predictions are decoded with the app's rule (shield.schema.parse_for_app): a valid
+  verdict is acted on even if the type or a flag is not in the taxonomy. Output with no
+  valid verdict counts as "no warning", the worst case for the user.
+- valid_rate: share of outputs that are exactly one valid verdict under the STRICT
+  schema (format compliance). usable_rate: share the app can act on.
 
 Twins: a scam and its genuine "safe twin" (same brand, same language) share a group.
 `pair_accuracy` counts groups where every message in the group is handled right, so
@@ -24,7 +27,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-from shield.schema import Verdict, parse_verdict
+from shield.schema import Verdict, parse_for_app, parse_verdict
 
 INVALID = "invalid"
 WARN_VERDICTS = frozenset({"scam", "suspicious"})
@@ -66,7 +69,8 @@ class Scored:
     """One example with its parsed prediction (None when the output was invalid)."""
 
     ex: Example
-    pred: Optional[Verdict]
+    pred: Optional[Verdict]  # decoded with the app rule
+    strict_ok: bool = True  # output passed the strict schema as written
 
     @property
     def pred_label(self) -> str:
@@ -96,7 +100,8 @@ class Counts:
     """Additive counts, so group-level counts can be summed during bootstrap."""
 
     n: int = 0
-    valid: int = 0
+    valid: int = 0  # strict schema
+    usable: int = 0  # app rule found a valid verdict
     verdict_correct: int = 0
     tp: int = 0  # scam warned
     fn: int = 0  # scam missed
@@ -107,14 +112,24 @@ class Counts:
         return Counts(*(a + b for a, b in zip(self.astuple(), o.astuple())))
 
     def astuple(self) -> Tuple[int, ...]:
-        return (self.n, self.valid, self.verdict_correct, self.tp, self.fn, self.fp, self.tn)
+        return (
+            self.n,
+            self.valid,
+            self.usable,
+            self.verdict_correct,
+            self.tp,
+            self.fn,
+            self.fp,
+            self.tn,
+        )
 
     @classmethod
     def of(cls, s: Scored) -> Counts:
         g, p = s.ex.gold_warn, s.pred_warn
         return cls(
             n=1,
-            valid=int(s.pred is not None),
+            valid=int(s.strict_ok and s.pred is not None),
+            usable=int(s.pred is not None),
             verdict_correct=int(s.pred_label == s.ex.gold.v),
             tp=int(g and p),
             fn=int(g and not p),
@@ -127,6 +142,7 @@ class Counts:
         recall = _ratio(self.tp, self.tp + self.fn)
         return {
             "valid_rate": _ratio(self.valid, self.n),
+            "usable_rate": _ratio(self.usable, self.n),
             "verdict_accuracy": _ratio(self.verdict_correct, self.n),
             "warn_accuracy": _ratio(self.tp + self.tn, self.n),
             "precision": precision,
@@ -137,8 +153,12 @@ class Counts:
 
 
 def score_outputs(examples: Sequence[Example], outputs: Mapping[str, str]) -> List[Scored]:
-    """Pair each example with its parsed output. A missing output counts as invalid."""
-    return [Scored(ex, parse_verdict(outputs.get(ex.id, ""))) for ex in examples]
+    """Pair each example with its decoded output. A missing output counts as invalid."""
+    out = []
+    for ex in examples:
+        raw = outputs.get(ex.id, "")
+        out.append(Scored(ex, parse_for_app(raw), strict_ok=parse_verdict(raw) is not None))
+    return out
 
 
 def _total(scored: Iterable[Scored]) -> Counts:

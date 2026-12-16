@@ -1,40 +1,41 @@
 {
   "stats": {
-    "input": 6726,
+    "input": 8250,
     "known_bad_removed": 75,
+    "foreign_script_removed": 16,
     "near_duplicates_removed": 8,
-    "train": 5961,
-    "dev": 682
+    "train": 7314,
+    "dev": 837
   },
   "by_split": {
     "train": {
       "verdict": {
-        "scam": 1869,
-        "safe": 3839,
-        "suspicious": 253
+        "scam": 2637,
+        "safe": 4425,
+        "suspicious": 252
       },
       "lang": {
-        "en": 1451,
-        "hi": 870,
-        "hi-Latn": 1234,
-        "mixed": 700,
-        "ta": 807,
-        "ta-Latn": 899
+        "en": 1769,
+        "hi": 1077,
+        "hi-Latn": 1543,
+        "mixed": 855,
+        "ta": 974,
+        "ta-Latn": 1096
       }
     },
     "dev": {
       "verdict": {
-        "scam": 210,
-        "safe": 447,
+        "scam": 288,
+        "safe": 524,
         "suspicious": 25
       },
       "lang": {
-        "en": 155,
-        "hi": 112,
-        "hi-Latn": 137,
-        "mixed": 87,
-        "ta": 109,
-        "ta-Latn": 82
+        "en": 202,
+        "hi": 132,
+        "hi-Latn": 165,
+        "mixed": 108,
+        "ta": 125,
+        "ta-Latn": 105
       }
     }
   }

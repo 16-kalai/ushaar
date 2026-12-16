@@ -56,3 +56,14 @@ def build_model_input(body: str, sender: Optional[str] = None) -> str:
     lines.append(f"<msg>{msg}</msg>")
     lines.extend(f"<link>{lf.to_prompt()}</link>" for lf in links)
     return "\n".join(lines)
+
+
+# The chat turn the model was fine-tuned on (Qwen 3.5 template, thinking turned off).
+# Verified on 7 Dec 2026 against both the Hugging Face template and llama-server's
+# /apply-template for the shipped GGUF. The app builds the same string.
+CHAT_PREFIX = "<|im_start|>user\n"
+CHAT_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+
+def chat_prompt(model_input: str) -> str:
+    return CHAT_PREFIX + model_input + CHAT_SUFFIX

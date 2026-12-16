@@ -130,6 +130,7 @@ class Spec:
     cues: Tuple[str, ...] = field(default_factory=tuple)
     twin_of: Optional[str] = None
     phone: str = ""  # "" | "tollfree" | "mobile": a number the message legitimately gives
+    style: str = ""  # extra writing instruction for targeted specs (v2); "" for v1 specs
 
     def as_dict(self) -> Dict[str, object]:
         return asdict(self)

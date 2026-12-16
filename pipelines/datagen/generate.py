@@ -141,6 +141,7 @@ def batch_prompt(specs: Sequence[Spec]) -> str:
             "cues": list(s.cues),
             # Added only when set, so prompts (and cached answers) for older specs are unchanged.
             **({"phone_instruction": PHONE_HINT[s.phone]} if s.phone else {}),
+            **({"style_instruction": s.style} if s.style else {}),
         }
         for s in specs
     ]

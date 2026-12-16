@@ -1,0 +1,720 @@
+{
+ "version": 1,
+ "max_msg_chars": 480,
+ "max_links": 3,
+ "chat_prefix": "<|im_start|>user\n",
+ "chat_suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "shorteners": [
+  "bit.ly",
+  "bitly.com",
+  "bl.ink",
+  "clck.ru",
+  "cutt.ly",
+  "goo.gl",
+  "is.gd",
+  "lnkd.in",
+  "ow.ly",
+  "qrco.de",
+  "rb.gy",
+  "rebrand.ly",
+  "s.id",
+  "short.gy",
+  "shorturl.asia",
+  "shorturl.at",
+  "shrtco.de",
+  "surl.li",
+  "t.co",
+  "t.ly",
+  "tinu.be",
+  "tiny.cc",
+  "tinyurl.com",
+  "u.to",
+  "urlz.fr",
+  "v.gd"
+ ],
+ "odd_tlds": [
+  "autos",
+  "boats",
+  "bond",
+  "buzz",
+  "cc",
+  "cf",
+  "cfd",
+  "click",
+  "country",
+  "cyou",
+  "date",
+  "download",
+  "fun",
+  "ga",
+  "gq",
+  "icu",
+  "info",
+  "kim",
+  "life",
+  "link",
+  "live",
+  "loan",
+  "lol",
+  "men",
+  "ml",
+  "mom",
+  "monster",
+  "online",
+  "party",
+  "pw",
+  "quest",
+  "racing",
+  "rest",
+  "review",
+  "sbs",
+  "shop",
+  "site",
+  "space",
+  "store",
+  "stream",
+  "su",
+  "support",
+  "tk",
+  "today",
+  "top",
+  "uno",
+  "vip",
+  "win",
+  "work",
+  "ws",
+  "xyz"
+ ],
+ "free_hosting": [
+  "vercel.app",
+  "netlify.app",
+  "web.app",
+  "firebaseapp.com",
+  "pages.dev",
+  "github.io",
+  "glitch.me",
+  "ngrok-free.app",
+  "ngrok.io",
+  "ngrok.app",
+  "herokuapp.com",
+  "onrender.com",
+  "weebly.com",
+  "wixsite.com",
+  "blogspot.com",
+  "000webhostapp.com",
+  "azurewebsites.net",
+  "workers.dev",
+  "replit.app",
+  "repl.co",
+  "surge.sh",
+  "square.site",
+  "godaddysites.com",
+  "mystrikingly.com",
+  "webflow.io",
+  "framer.app",
+  "framer.website",
+  "carrd.co",
+  "jimdosite.com",
+  "tiiny.site",
+  "sites.google.com",
+  "forms.gle"
+ ],
+ "trusted_registries": [
+  "gov.in",
+  "nic.in",
+  "bank.in",
+  "sbi",
+  "mil.in"
+ ],
+ "confusables": {
+  "а": "a",
+  "е": "e",
+  "о": "o",
+  "р": "p",
+  "с": "c",
+  "у": "y",
+  "х": "x",
+  "і": "i",
+  "ј": "j",
+  "ԁ": "d",
+  "ɡ": "g",
+  "ο": "o",
+  "α": "a",
+  "ν": "v",
+  "ı": "i",
+  "ӏ": "l",
+  "ѕ": "s",
+  "һ": "h",
+  "κ": "k",
+  "τ": "t",
+  "ʋ": "u"
+ },
+ "digit_homoglyphs": {
+  "0": "o",
+  "1": "l",
+  "3": "e",
+  "5": "s",
+  "4": "a",
+  "7": "t"
+ },
+ "brands": [
+  {
+   "name": "SBI",
+   "primary": "sbi.co.in",
+   "domains": [
+    "sbi.co.in",
+    "onlinesbi.sbi",
+    "sbi",
+    "sbicard.com",
+    "yonosbi.sbi"
+   ],
+   "tokens": [
+    "sbi",
+    "yono"
+   ],
+   "labels": [
+    "onlinesbi",
+    "sbicard",
+    "yonosbi"
+   ]
+  },
+  {
+   "name": "HDFC Bank",
+   "primary": "hdfcbank.com",
+   "domains": [
+    "hdfcbank.com",
+    "hdfc.bank.in",
+    "hdfcbank.bank.in"
+   ],
+   "tokens": [
+    "hdfc"
+   ],
+   "labels": [
+    "hdfcbank"
+   ]
+  },
+  {
+   "name": "ICICI Bank",
+   "primary": "icicibank.com",
+   "domains": [
+    "icicibank.com",
+    "icici.bank.in"
+   ],
+   "tokens": [
+    "icici"
+   ],
+   "labels": [
+    "icici",
+    "icicibank"
+   ]
+  },
+  {
+   "name": "Axis Bank",
+   "primary": "axisbank.com",
+   "domains": [
+    "axisbank.com",
+    "axis.bank.in"
+   ],
+   "tokens": [
+    "axisbank",
+    "axis-bank"
+   ],
+   "labels": [
+    "axisbank"
+   ]
+  },
+  {
+   "name": "Kotak",
+   "primary": "kotak.com",
+   "domains": [
+    "kotak.com",
+    "kotak.bank.in"
+   ],
+   "tokens": [
+    "kotak"
+   ],
+   "labels": [
+    "kotak"
+   ]
+  },
+  {
+   "name": "PNB",
+   "primary": "pnbindia.in",
+   "domains": [
+    "pnbindia.in",
+    "pnb.bank.in"
+   ],
+   "tokens": [
+    "pnb"
+   ],
+   "labels": [
+    "pnbindia"
+   ]
+  },
+  {
+   "name": "Bank of Baroda",
+   "primary": "bankofbaroda.in",
+   "domains": [
+    "bankofbaroda.in",
+    "bankofbaroda.com",
+    "bob.bank.in"
+   ],
+   "tokens": [
+    "bankofbaroda",
+    "barodabank"
+   ],
+   "labels": [
+    "bankofbaroda"
+   ]
+  },
+  {
+   "name": "Canara Bank",
+   "primary": "canarabank.com",
+   "domains": [
+    "canarabank.com",
+    "canarabank.bank.in"
+   ],
+   "tokens": [
+    "canara"
+   ],
+   "labels": [
+    "canarabank"
+   ]
+  },
+  {
+   "name": "Union Bank",
+   "primary": "unionbankofindia.co.in",
+   "domains": [
+    "unionbankofindia.co.in",
+    "unionbankofindia.bank.in"
+   ],
+   "tokens": [
+    "unionbank"
+   ],
+   "labels": [
+    "unionbankofindia"
+   ]
+  },
+  {
+   "name": "Indian Bank",
+   "primary": "indianbank.in",
+   "domains": [
+    "indianbank.in",
+    "indianbank.bank.in"
+   ],
+   "tokens": [
+    "indianbank"
+   ],
+   "labels": [
+    "indianbank"
+   ]
+  },
+  {
+   "name": "IOB",
+   "primary": "iob.in",
+   "domains": [
+    "iob.in",
+    "iob.bank.in"
+   ],
+   "tokens": [
+    "iob"
+   ],
+   "labels": []
+  },
+  {
+   "name": "Paytm",
+   "primary": "paytm.com",
+   "domains": [
+    "paytm.com",
+    "paytmbank.com"
+   ],
+   "tokens": [
+    "paytm"
+   ],
+   "labels": [
+    "paytm",
+    "paytmbank"
+   ]
+  },
+  {
+   "name": "PhonePe",
+   "primary": "phonepe.com",
+   "domains": [
+    "phonepe.com"
+   ],
+   "tokens": [
+    "phonepe"
+   ],
+   "labels": [
+    "phonepe"
+   ]
+  },
+  {
+   "name": "Amazon",
+   "primary": "amazon.in",
+   "domains": [
+    "amazon.in",
+    "amazon.com",
+    "amzn.in",
+    "amzn.to"
+   ],
+   "tokens": [
+    "amazon"
+   ],
+   "labels": [
+    "amazon"
+   ]
+  },
+  {
+   "name": "Flipkart",
+   "primary": "flipkart.com",
+   "domains": [
+    "flipkart.com",
+    "fkrt.it"
+   ],
+   "tokens": [
+    "flipkart"
+   ],
+   "labels": [
+    "flipkart"
+   ]
+  },
+  {
+   "name": "India Post",
+   "primary": "indiapost.gov.in",
+   "domains": [
+    "indiapost.gov.in"
+   ],
+   "tokens": [
+    "indiapost",
+    "india-post",
+    "indpost"
+   ],
+   "labels": [
+    "indiapost"
+   ]
+  },
+  {
+   "name": "Income Tax",
+   "primary": "incometax.gov.in",
+   "domains": [
+    "incometax.gov.in",
+    "incometaxindia.gov.in"
+   ],
+   "tokens": [
+    "incometax",
+    "itrefund"
+   ],
+   "labels": [
+    "incometax",
+    "incometaxindia"
+   ]
+  },
+  {
+   "name": "UIDAI",
+   "primary": "uidai.gov.in",
+   "domains": [
+    "uidai.gov.in",
+    "myaadhaar.uidai.gov.in"
+   ],
+   "tokens": [
+    "uidai",
+    "aadhaar",
+    "aadhar"
+   ],
+   "labels": [
+    "myaadhaar",
+    "uidai"
+   ]
+  },
+  {
+   "name": "Parivahan",
+   "primary": "parivahan.gov.in",
+   "domains": [
+    "parivahan.gov.in"
+   ],
+   "tokens": [
+    "parivahan",
+    "echallan",
+    "e-challan"
+   ],
+   "labels": [
+    "parivahan"
+   ]
+  },
+  {
+   "name": "NPCI",
+   "primary": "npci.org.in",
+   "domains": [
+    "npci.org.in",
+    "bhimupi.org.in"
+   ],
+   "tokens": [
+    "npci"
+   ],
+   "labels": [
+    "bhimupi"
+   ]
+  },
+  {
+   "name": "Jio",
+   "primary": "jio.com",
+   "domains": [
+    "jio.com"
+   ],
+   "tokens": [
+    "myjio"
+   ],
+   "labels": []
+  },
+  {
+   "name": "Airtel",
+   "primary": "airtel.in",
+   "domains": [
+    "airtel.in",
+    "airtel.com"
+   ],
+   "tokens": [
+    "airtel"
+   ],
+   "labels": [
+    "airtel"
+   ]
+  },
+  {
+   "name": "Vi",
+   "primary": "myvi.in",
+   "domains": [
+    "myvi.in"
+   ],
+   "tokens": [
+    "myvi"
+   ],
+   "labels": []
+  },
+  {
+   "name": "BSNL",
+   "primary": "bsnl.co.in",
+   "domains": [
+    "bsnl.co.in",
+    "bsnl.in"
+   ],
+   "tokens": [
+    "bsnl"
+   ],
+   "labels": []
+  },
+  {
+   "name": "TNEB/TANGEDCO",
+   "primary": "tnebltd.gov.in",
+   "domains": [
+    "tnebltd.gov.in",
+    "tangedco.gov.in",
+    "tnpdcl.org"
+   ],
+   "tokens": [
+    "tneb",
+    "tangedco"
+   ],
+   "labels": [
+    "tangedco",
+    "tnebltd",
+    "tnpdcl"
+   ]
+  },
+  {
+   "name": "IRCTC",
+   "primary": "irctc.co.in",
+   "domains": [
+    "irctc.co.in"
+   ],
+   "tokens": [
+    "irctc"
+   ],
+   "labels": [
+    "irctc"
+   ]
+  },
+  {
+   "name": "EPFO",
+   "primary": "epfindia.gov.in",
+   "domains": [
+    "epfindia.gov.in"
+   ],
+   "tokens": [
+    "epfo",
+    "epfindia"
+   ],
+   "labels": [
+    "epfindia"
+   ]
+  },
+  {
+   "name": "LIC",
+   "primary": "licindia.in",
+   "domains": [
+    "licindia.in"
+   ],
+   "tokens": [
+    "licindia"
+   ],
+   "labels": [
+    "licindia"
+   ]
+  },
+  {
+   "name": "Cybercrime",
+   "primary": "cybercrime.gov.in",
+   "domains": [
+    "cybercrime.gov.in",
+    "sancharsaathi.gov.in"
+   ],
+   "tokens": [
+    "cybercrime"
+   ],
+   "labels": [
+    "cybercrime",
+    "sancharsaathi"
+   ]
+  }
+ ],
+ "taxonomy": {
+  "verdicts": {
+   "scam": "Clearly a scam. Do not act on it.",
+   "suspicious": "Has scam signs but is not certain. Verify through an official channel.",
+   "safe": "Looks safe. (Never shown to users as 'genuine': we cannot prove who sent it.)"
+  },
+  "categories": {
+   "fake_kyc": {
+    "kind": "scam",
+    "desc": "Bank/wallet KYC, PAN or Aadhaar 'update or your account is blocked'"
+   },
+   "utility_disconnect": {
+    "kind": "scam",
+    "desc": "Electricity/gas/water will be cut tonight, call this officer or pay now"
+   },
+   "parcel_delivery": {
+    "kind": "scam",
+    "desc": "India Post/courier: parcel held, pay fee or update address via link"
+   },
+   "traffic_challan": {
+    "kind": "scam",
+    "desc": "Fake e-challan / RTO fine link or APK"
+   },
+   "reward_points": {
+    "kind": "scam",
+    "desc": "Bank/card reward points expiring, redeem via link or APK"
+   },
+   "fake_govt_scheme": {
+    "kind": "scam",
+    "desc": "Free recharge, PM yojana, subsidy or cash scheme that does not exist"
+   },
+   "lottery_prize": {
+    "kind": "scam",
+    "desc": "You won a lottery, KBC prize, lucky draw or gift"
+   },
+   "job_task": {
+    "kind": "scam",
+    "desc": "Part-time job, like/review tasks, work-from-home earning offers"
+   },
+   "loan_offer": {
+    "kind": "scam",
+    "desc": "Pre-approved instant loan from an unregistered lender or app"
+   },
+   "investment_trading": {
+    "kind": "scam",
+    "desc": "Stock tips, IPO, crypto or trading group with guaranteed returns"
+   },
+   "tax_refund": {
+    "kind": "scam",
+    "desc": "Income-tax or GST refund pending, verify via link"
+   },
+   "sim_telecom_block": {
+    "kind": "scam",
+    "desc": "SIM or mobile number will be blocked by TRAI/DoT/operator"
+   },
+   "legal_threat": {
+    "kind": "scam",
+    "desc": "Police/CBI/court/customs case, 'digital arrest', pay to settle"
+   },
+   "otp_account_takeover": {
+    "kind": "scam",
+    "desc": "Asks to share OTP/PIN or claims an OTP was sent by mistake"
+   },
+   "impersonation_personal": {
+    "kind": "scam",
+    "desc": "Friend/family/boss on a new number asking for money urgently"
+   },
+   "upi_collect_refund": {
+    "kind": "scam",
+    "desc": "Refund/cashback that needs your UPI PIN or a collect request"
+   },
+   "other_scam": {
+    "kind": "scam",
+    "desc": "A scam that fits no type above (log it: candidate new type)"
+   },
+   "bank_transaction": {
+    "kind": "legit",
+    "desc": "Debit/credit/balance alert from a registered bank sender"
+   },
+   "otp_genuine": {
+    "kind": "legit",
+    "desc": "Real OTP message with 'do not share' wording, no link to enter it"
+   },
+   "bank_marketing": {
+    "kind": "legit",
+    "desc": "Real bank/card/loan marketing from a registered sender"
+   },
+   "delivery_update": {
+    "kind": "legit",
+    "desc": "Real order/shipping update from a known service"
+   },
+   "utility_bill": {
+    "kind": "legit",
+    "desc": "Real bill or due-date reminder from a utility"
+   },
+   "govt_info": {
+    "kind": "legit",
+    "desc": "Real government message (e.g. -G sender, scheme credit, alerts)"
+   },
+   "telecom_service": {
+    "kind": "legit",
+    "desc": "Real operator recharge, data-usage or plan message"
+   },
+   "commercial_promo": {
+    "kind": "legit",
+    "desc": "Real shop/brand promotion, even if pushy (marketing is not fraud)"
+   },
+   "personal_chat": {
+    "kind": "legit",
+    "desc": "Normal personal message"
+   },
+   "appointment_reminder": {
+    "kind": "legit",
+    "desc": "Doctor, school, service appointment or reminder"
+   },
+   "other_safe": {
+    "kind": "legit",
+    "desc": "Safe message that fits no type above"
+   }
+  },
+  "flags": {
+   "urgency": "Pushes you to act within minutes or hours",
+   "block_or_cut_threat": "Threatens to block, cut or suspend something",
+   "lookalike_link": "Link imitates a real brand's website",
+   "shortened_link": "Link is shortened, hiding where it goes",
+   "odd_domain": "Link uses an unusual web ending or free hosting",
+   "apk_download": "Asks you to install an app file (APK)",
+   "asks_personal_data": "Asks for KYC, PAN, Aadhaar, card or bank details",
+   "asks_otp_or_pin": "Asks for an OTP, PIN or password",
+   "asks_payment": "Asks you to pay a fee, fine or charge",
+   "too_good_to_be_true": "Offers a prize, free money or unrealistic returns",
+   "personal_number_sender": "Claims to be an organisation but comes from a personal number",
+   "impersonates_authority": "Pretends to be a bank, government, police or company",
+   "call_or_whatsapp_number": "Asks you to call or WhatsApp a personal number",
+   "remote_access_app": "Asks you to install a screen-sharing app (AnyDesk, TeamViewer)",
+   "unsolicited_income": "Offers a job or income you never applied for",
+   "receive_needs_pin": "Says you must enter your PIN to receive money"
+  }
+ }
+}

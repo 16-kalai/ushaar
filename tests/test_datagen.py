@@ -234,3 +234,12 @@ def test_old_spec_prompts_are_unchanged_by_phone_field() -> None:
 
     s = build_specs(1, 0, seed=7)[0]
     assert "phone_instruction" not in batch_prompt([s])
+
+
+def test_language_check_rejects_letters_from_foreign_scripts() -> None:
+    from pipelines.datagen.langcheck import foreign_script, language_ok
+
+    garbled = "வாடிக்கையாளரே, உங்கள் கணக்கு மறைமுகப்படுத்தப்பட்டுள்ளது. 인ிய? אם... ما"
+    assert foreign_script(garbled) and not language_ok("ta", garbled)
+    assert not foreign_script("आपका बिल ₹1,240 है। Pay at sbi.co.in 🙂")
+    assert not foreign_script("உங்கள் கட்டணம் ₹1,240 நிலுவையில் உள்ளது.")

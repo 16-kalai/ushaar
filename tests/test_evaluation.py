@@ -215,3 +215,12 @@ def test_tfidf_baseline_learns(tmp_path: Path) -> None:
     outs = ev.make_tfidf(tmp_path / "train.jsonl")(test)
     rep = report(score_outputs(test, outs), n_boot=10)
     assert rep["overall"]["warn_accuracy"] == 1.0
+
+
+def test_invented_type_counts_as_warning_but_not_strictly_valid() -> None:
+    exs = _twins(1)
+    outs = _gold_outputs(exs)
+    outs["e0"] = '{"v":"scam","t":"fake_kyc_block","f":["urgency"],"c":0.97}'
+    o = report(score_outputs(exs, outs), n_boot=10)["overall"]
+    assert o["recall"] == 1.0
+    assert o["valid_rate"] == 0.5 and o["usable_rate"] == 1.0

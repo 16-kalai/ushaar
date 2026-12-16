@@ -21,6 +21,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Set, Tuple
 
+from pipelines.datagen.langcheck import foreign_script
+
 NUM_PERM = 64
 BANDS = 16  # 16 bands x 4 rows: pairs above ~0.8 Jaccard almost always share a band
 SHINGLE = 5
@@ -130,10 +132,15 @@ def build(
     rows = list(rows)
     before = len(rows)
     rows = [r for r in rows if not is_known_bad(r)]
+    after_bad = len(rows)
+    # Writers occasionally leak letters from other scripts (Cyrillic, CJK) into Hindi or
+    # Tamil text; such a message is not something a real phone would receive.
+    rows = [r for r in rows if not foreign_script(message_text(r))]
     keep = dedup([message_text(r) for r in rows])
     stats = {
         "input": before,
-        "known_bad_removed": before - len(rows),
+        "known_bad_removed": before - after_bad,
+        "foreign_script_removed": after_bad - len(rows),
         "near_duplicates_removed": len(rows) - len(keep),
     }
     out: Dict[str, List[Dict[str, Any]]] = {"train": [], "dev": []}
