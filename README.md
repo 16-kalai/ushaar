@@ -34,7 +34,7 @@ Warn F1 = F1 for "warn the user" (scam or suspicious). "Caught" = share of scams
 | Hard set v1: used while developing | 249 | **95.9** (97.2, 4.3) | 89.3 (85.2, 4.3) | 70.6 (88.9, 48.2) | 40.9 |
 | Indian messages from a third-party dataset (en, hi, hi-Latn, ta-Latn) | 1,193 | **90.8** (87.0, 4.7) | 78.6 (71.0, 9.8) | not run | 24.1 |
 | **Real SMS, validation** (reported by people, worldwide, English) | 1,436 | **62.6** (46.0, 2.1) | 44.5 (28.7, 0.2) | not run | 3.9 |
-| **Real SMS, sealed test** (scored once, at the end) | 1,437 | REAL_TEST_RESULT | REAL_TEST_TFIDF | not run | REAL_TEST_RULES |
+| **Real SMS, sealed test** (scored once, at the end) | 1,437 | **63.7** (47.4, 2.5) | 45.4 (29.4, 0.2) | not run | 2.7 |
 
 **Honest reading of these numbers**
 - On Indian-style messages, Ushaar is far better than the baselines and almost never raises a false alarm.
