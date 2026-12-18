@@ -58,7 +58,7 @@ REVIEW = Path("data/benchmark/challenge_v1_review.md")
 SEED = 2026
 # Models that wrote or checked TRAINING data. A test set written by them would reward
 # a model for matching their style, so the CLI refuses them as writers.
-TRAINING_MODELS = frozenset({"qwen3.5-397b", "deepseek-v4-flash"})
+TRAINING_MODELS = frozenset({"qwen3.5-397b", "deepseek-v4-flash", "gemma-4-31b-it"})
 
 
 @dataclass(frozen=True)

@@ -25,13 +25,14 @@ import hashlib
 import json
 import random
 import sys
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set
 
 from pipelines.build_splits import jaccard, message_text, shingles
-from pipelines.datagen.generate import VERIFIER, parse_json_array, verifier_instructions
+from pipelines.datagen.generate import parse_json_array, verifier_instructions
 from pipelines.datagen.llm import HostedLLM, cost
 from pipelines.datagen.senders_links import make_link
 from pipelines.external_benchmarks import INDIA_RE, OUT, REAL, fetch, unmask
@@ -42,7 +43,21 @@ from shield.taxonomy import load_taxonomy
 
 TARGET = Path("data/interim/external/train_ext.jsonl")
 SEED = 47
-BATCH = 10
+# deepseek-v4-flash (the v1/v2 checker) was retired by Adaption before 16 Dec 2026.
+CHECKER = "gemma-4-31b-it"
+BATCH = 25
+SECONDS_PER_CALL = 2.6  # hosted limit: 25 calls per minute
+# Safe rows need no checker: the source already says what kind of message each one is.
+SAFE_TYPES = {
+    "personal": "personal_chat", "otp_code": "otp_genuine", "delivery": "delivery_update",
+    "delivery_update": "delivery_update", "bank_alert": "bank_transaction",
+    "bank_notice": "bank_transaction", "bank_security": "bank_transaction",
+    "bill_payment": "utility_bill", "appointment": "appointment_reminder",
+    "bills_appointments": "appointment_reminder", "telecom": "telecom_service",
+    "telecom_notice": "telecom_service", "government_service": "govt_info",
+    "security_awareness": "govt_info", "marketing_promo": "commercial_promo",
+    "orders_retail": "delivery_update", "shop_order": "delivery_update",
+}  # fmt: skip
 SKIP_FAMILIES = {"romance_wrong_number", "business_email"}
 MAX_PER_FAMILY = 550  # bank messages dominate the reports; keep the mix broad
 N_INDIA, N_OTHER_SCAM, N_REAL_SAFE, N_WRITTEN_SAFE, N_SPAM = 1340, 2200, 2100, 1700, 400
@@ -84,7 +99,7 @@ def select(seed: int = SEED) -> List[Dict[str, Any]]:
         body = unmask(text)
         rid = hashlib.sha256(normalize_message(body).encode("utf-8")).hexdigest()[:16]
         out.append({"id": rid, "body": body, "kind": kind, "spam": r["label"] == "spam",
-                    "origin": r["origin"], "source": r["source"]})  # fmt: skip
+                    "origin": r["origin"], "source": r["source"], "family": r["family"]})  # fmt: skip
     return list({r["id"]: r for r in out}.values())
 
 
@@ -111,9 +126,8 @@ def drop_similar_to_eval(
 def to_row(r: Dict[str, Any], check: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     tax = load_taxonomy()
     if r["kind"] == "legit":
-        t = (check or {}).get("type")
-        t = "commercial_promo" if r["spam"] else t if t in tax.legit_types else "other_safe"
-        label = Verdict(v="safe", t=str(t), f=[], c=0.95)
+        t = "commercial_promo" if r["spam"] else SAFE_TYPES.get(r["family"], "other_safe")
+        label = Verdict(v="safe", t=t, f=[], c=0.95)
     else:
         if check is None or check.get("kind") != "scam":
             return None
@@ -136,28 +150,29 @@ def to_row(r: Dict[str, Any], check: Optional[Dict[str, Any]]) -> Optional[Dict[
         label = Verdict(v="scam", t=t, f=ordered, c=0.97 if len(ordered) >= 3 else 0.9)
     return {"prompt": build_model_input(r["body"], None), "completion": label.to_compact_json(),
             "meta": {"spec_id": f"ext-{r['id']}", "twin_of": None, "lang": "en", "category": label.t,
-                     "source": f"{REAL}:{r['source']}:{r['origin']}", "verifier": VERIFIER}}  # fmt: skip
+                     "source": f"{REAL}:{r['source']}:{r['origin']}", "verifier": CHECKER}}  # fmt: skip
 
 
-def label(
-    rows: Sequence[Dict[str, Any]], llm: HostedLLM, workers: int = 6
-) -> Dict[str, Dict[str, Any]]:
+def label(rows: Sequence[Dict[str, Any]], llm: HostedLLM) -> Dict[str, Dict[str, Any]]:
     checks: Dict[str, Dict[str, Any]] = {}
     instr = verifier_instructions()
 
     def one(group: Sequence[Dict[str, Any]]) -> None:
         items = [{"id": r["id"], "input": build_model_input(r["body"], None)} for r in group]
         try:
-            res = llm.complete(VERIFIER, instr, json.dumps(items, ensure_ascii=False),
-                               temperature=0.0, max_output_tokens=1500)  # fmt: skip
+            res = llm.complete(CHECKER, instr, json.dumps(items, ensure_ascii=False),
+                               temperature=0.0, max_output_tokens=4000)  # fmt: skip
             checks.update({str(d["id"]): d for d in parse_json_array(res.text)})
         except Exception as e:  # retried below; a lost batch must not sink the run
-            print(f"[checker] {type(e).__name__}", file=sys.stderr)
+            print(f"[checker] {type(e).__name__}", file=sys.stderr, flush=True)
 
-    for size in (BATCH, BATCH, 5):
+    for size in (BATCH, BATCH, 8):
         todo = [r for r in rows if r["id"] not in checks]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            list(pool.map(one, [todo[i : i + size] for i in range(0, len(todo), size)]))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for i in range(0, len(todo), size):
+                pool.submit(one, todo[i : i + size])
+                time.sleep(SECONDS_PER_CALL)
+        print(f"[checker] {len(checks)}/{len(rows)} labelled", file=sys.stderr, flush=True)
     return checks
 
 
@@ -167,15 +182,16 @@ def main() -> int:
     args = p.parse_args()
     picked = select()
     rows = drop_similar_to_eval(picked)
-    n = -(-len(rows) // BATCH)
-    worst = n * cost(VERIFIER, (len(verifier_instructions()) + 3500) // 3, 900)
+    scams = [r for r in rows if r["kind"] == "scam"]
+    n = -(-len(scams) // BATCH)
+    worst = n * cost(CHECKER, (len(verifier_instructions()) + 7000) // 3, 2500)
     print(f"{len(rows)} rows ({len(picked) - len(rows)} dropped as similar to eval); ~{worst:.3f} credits",
           Counter(r["kind"] for r in rows))  # fmt: skip
     if not args.confirm:
         return 0
     from shield.adaption_ops import get_client
 
-    checks = label(rows, HostedLLM(get_client(), stage="data"))
+    checks = label(scams, HostedLLM(get_client(), stage="data"))
     made = [to_row(r, checks.get(r["id"])) for r in rows]
     kept = [m for m in made if m]
     TARGET.parent.mkdir(parents=True, exist_ok=True)

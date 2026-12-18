@@ -1,0 +1,127 @@
+{
+  "name": "runC-phone-q4",
+  "split": "real_val",
+  "predictor": "file",
+  "data": "data/benchmark/real_val.jsonl",
+  "outputs": "data/eval/raw/real_val_runC-q4.jsonl",
+  "n": 1436,
+  "overall": {
+    "valid_rate": 1.0,
+    "usable_rate": 1.0,
+    "verdict_accuracy": 0.5459610027855153,
+    "warn_accuracy": 0.6364902506963789,
+    "precision": 0.9776286353467561,
+    "recall": 0.46048472075869334,
+    "warn_f1": 0.6260744985673352,
+    "false_alarm_rate": 0.02053388090349076
+  },
+  "ci95": {
+    "warn_f1": [
+      0.5974607916355489,
+      0.6552433173406442
+    ],
+    "recall": [
+      0.4296536796536797,
+      0.4919957310565635
+    ],
+    "false_alarm_rate": [
+      0.008350730688935281,
+      0.034
+    ],
+    "verdict_accuracy": [
+      0.5215877437325905,
+      0.5717270194986073
+    ]
+  },
+  "scam_type_accuracy": 0.002288329519450801,
+  "flags": {
+    "precision": 0.0,
+    "recall": null,
+    "f1": null
+  },
+  "twins": {
+    "pairs": 0,
+    "pair_accuracy": null
+  },
+  "confusion": {
+    "scam": {
+      "scam": 307,
+      "suspicious": 130,
+      "safe": 512,
+      "invalid": 0
+    },
+    "suspicious": {
+      "scam": 0,
+      "suspicious": 0,
+      "safe": 0,
+      "invalid": 0
+    },
+    "safe": {
+      "scam": 3,
+      "suspicious": 7,
+      "safe": 477,
+      "invalid": 0
+    }
+  },
+  "by_lang": {
+    "en": {
+      "n": 1436,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5459610027855153,
+      "warn_accuracy": 0.6364902506963789,
+      "precision": 0.9776286353467561,
+      "recall": 0.46048472075869334,
+      "warn_f1": 0.6260744985673352,
+      "false_alarm_rate": 0.02053388090349076
+    }
+  },
+  "by_category": {
+    "other_safe": {
+      "n": 487,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.9794661190965093,
+      "warn_accuracy": 0.9794661190965093,
+      "precision": 0.0,
+      "recall": null,
+      "warn_f1": null,
+      "false_alarm_rate": 0.02053388090349076
+    },
+    "other_scam": {
+      "n": 949,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.32349841938883034,
+      "warn_accuracy": 0.46048472075869334,
+      "precision": 1.0,
+      "recall": 0.46048472075869334,
+      "warn_f1": 0.6305916305916306,
+      "false_alarm_rate": null
+    }
+  },
+  "by_slice": {
+    "india": {
+      "n": 188,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.4734042553191489,
+      "warn_accuracy": 0.5585106382978723,
+      "precision": 1.0,
+      "recall": 0.5414364640883977,
+      "warn_f1": 0.7025089605734767,
+      "false_alarm_rate": 0.0
+    },
+    "other": {
+      "n": 1248,
+      "valid_rate": 1.0,
+      "usable_rate": 1.0,
+      "verdict_accuracy": 0.5568910256410257,
+      "warn_accuracy": 0.6482371794871795,
+      "precision": 0.9713467048710601,
+      "recall": 0.44140625,
+      "warn_f1": 0.6069829901521933,
+      "false_alarm_rate": 0.020833333333333332
+    }
+  }
+}
