@@ -30,8 +30,8 @@ An open 2B model, adapted with Adaption, that runs offline on Android phones and
 **Impact.** Anyone can install the app, or build the model into their own SMS app, bank app or telecom filter, for free and without sending messages to a server.
 
 ## Links
-- GitHub: GITHUB_URL
-- Hugging Face model: HF_MODEL_URL
-- Hugging Face datasets: HF_DATASET_URL
-- Kaggle model: KAGGLE_MODEL_URL
-- Kaggle dataset: KAGGLE_DATASET_URL
+- GitHub: https://github.com/16-kalai/ushaar
+- Hugging Face model: https://huggingface.co/Kalv/ushaar-qwen3.5-2b
+- Hugging Face datasets: https://huggingface.co/datasets/Kalv/ushaar-sms-scam
+- Kaggle model: https://www.kaggle.com/models/quantumcrew/ushaar
+- Kaggle dataset: https://www.kaggle.com/datasets/quantumcrew/ushaar-sms-scam

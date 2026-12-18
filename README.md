@@ -6,10 +6,10 @@ Built with Adaption (Adaptive Data + AutoScientist) for the Adaptive Intelligenc
 
 | | Link |
 |---|---|
-| Model (Hugging Face) | HF_MODEL_URL |
-| Model (Kaggle) | KAGGLE_MODEL_URL |
-| Datasets and benchmarks (Hugging Face) | HF_DATASET_URL |
-| Datasets and benchmarks (Kaggle) | KAGGLE_DATASET_URL |
+| Model (Hugging Face) | https://huggingface.co/Kalv/ushaar-qwen3.5-2b |
+| Model (Kaggle) | https://www.kaggle.com/models/quantumcrew/ushaar |
+| Datasets and benchmarks (Hugging Face) | https://huggingface.co/datasets/Kalv/ushaar-sms-scam |
+| Datasets and benchmarks (Kaggle) | https://www.kaggle.com/datasets/quantumcrew/ushaar-sms-scam |
 | Android app | [`android/`](android/) (build instructions below) |
 
 ## Why this needs an adapted on-device model, not ChatGPT
