@@ -15,9 +15,11 @@ Ushaar: on-device AI that warns about scam SMS before you tap
 
 **Briefly describe your idea\***
 
-> Ushaar is an open 2B model, adapted with Adaption, that runs entirely on an Android phone and warns people about scam SMS automatically, before they tap, in English, Hindi, Hinglish, Tamil and Tanglish.
+> In 2024, Indians lost ₹22,845 crore to cyber fraud, about ₹62 crore every day (Ministry of Home Affairs, reply in Lok Sabha, July 2025). Many of these scams start with a single message: a fake KYC update, an electricity cut-off threat, a parcel fee, a "part-time job". One tap on the link or one call to the number is enough, and the money is gone.
 >
-> Why not ChatGPT: people who get scammed don't know it's a scam, so they never ask. Protection has to run by itself on every message. Sending every SMS (OTPs, bank alerts, personal chats) to a cloud API is a privacy problem and costs money per message. Ushaar has no internet permission: messages never leave the phone.
+> The people who fall for these messages don't know they're scams, so they never think to check. A chatbot like ChatGPT only helps someone who is already suspicious. Protection has to act by itself, on every message, before the tap. It also can't send everyone's SMS (OTPs, bank alerts, personal chats) to a cloud server: that is a privacy problem, and at billions of messages a day it costs too much.
+>
+> That is why I built Ushaar: an open 2B model, adapted with Adaption, that runs entirely on an Android phone and warns people about scam SMS automatically, before they tap, in English, Hindi, Hinglish, Tamil and Tanglish. The app has no internet permission, so messages never leave the phone. It explains why a message is a scam and offers a one-tap call to the 1930 cyber fraud helpline.
 >
 > How I built it with Adaption: Adaptive Data generated 8,250 labelled SMS from a written spec (17 scam types, 11 genuine types, 6 language variants), each checked by a second model. AutoScientist trained Qwen3.5-2B in three runs; the third is the release. I quantised it to a 1.3 GB GGUF that runs with llama.cpp on the phone's CPU in about 4 seconds, with a grammar that forces valid answers.
 >
