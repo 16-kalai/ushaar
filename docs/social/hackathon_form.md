@@ -51,7 +51,7 @@ https://huggingface.co/datasets/Kalv/ushaar-sms-scam
 
 **How to post:** a LinkedIn post holds either a video or a document, not both. Use the video: it autoplays in the feed and shows the real app working.
 
-1. Start a post › **Video** › upload `docs/social/linkedin/ushaar_demo.mp4` (50 s, 1080×1350, captions burned in, so it works on mute).
+1. Start a post › **Video** › upload `docs/social/linkedin/ushaar_demo.mp4` (60 s, 1080×1350, captions burned in, so it works on mute).
 2. On the video's edit screen, set the thumbnail to `docs/social/linkedin/ushaar_demo_cover.png`.
 3. Paste the text below and post.
 4. Optional, a day later: a second post with the carousel. Start a post › **+** › **Add a document** › `ushaar_carousel.pdf`, titled **Ushaar: AI that warns you about scam SMS**.
