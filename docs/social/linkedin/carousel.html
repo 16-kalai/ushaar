@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ushaar: LinkedIn carousel</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root {
+    --ink: #101828; --muted: #5B6375; --hair: #E4E7EC; --bg: #F4F5FA;
+    --indigo: #3F3FD6; --navy: #14185A; --scam: #D92D20; --scam-soft: #FEF3F2;
+    --safe: #067647; --base: #9AA3B5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #ddd; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); padding: 88px 84px; display: flex; flex-direction: column; }
+  .dark { background: linear-gradient(150deg, var(--navy), var(--indigo)); color: #fff; }
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--indigo); }
+  .dark .kicker { color: #A9AAFF; }
+  h1 { font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -2px; margin-top: 22px; }
+  h2 { font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -1.5px; margin-top: 18px; }
+  p.lead { font-size: 34px; line-height: 1.4; color: var(--muted); margin-top: 26px; }
+  .dark p.lead { color: rgba(255,255,255,.8); }
+  .foot { position: absolute; left: 84px; right: 84px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--muted); }
+  .dark .foot { color: rgba(255,255,255,.7); }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 28px; color: var(--ink); }
+  .dark .brand { color: #fff; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(150deg, var(--navy), var(--indigo)); display: grid; place-items: center; }
+  .dark .logo { background: rgba(255,255,255,.16); }
+  .logo svg { width: 28px; height: 28px; }
+  .watermark { position: absolute; right: -120px; top: -40px; width: 640px; opacity: .07; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 28px; font-weight: 700; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #4ADE80; }
+  .phone { border-radius: 44px; background: #0B0D17; padding: 14px; box-shadow: 0 40px 80px rgba(16,24,40,.35); }
+  .phone .screen { border-radius: 32px; overflow: hidden; background: var(--bg); }
+  .phone img { display: block; width: 100%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .chip { padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 26px; font-weight: 600; }
+  .light .chip { background: #E6E7FF; color: var(--navy); }
+  .sms { background: #fff; border-radius: 28px; padding: 30px 34px; box-shadow: 0 10px 30px rgba(16,24,40,.08); border: 1px solid var(--hair); }
+  .sms .from { font-size: 24px; color: var(--muted); font-weight: 600; }
+  .sms .body { font-size: 31px; line-height: 1.4; margin-top: 8px; }
+  .flow { display: flex; flex-direction: column; gap: 26px; margin-top: 50px; }
+  .flow .row { display: flex; gap: 26px; align-items: center; }
+  .num { width: 72px; height: 72px; flex: none; border-radius: 22px; background: #E6E7FF; color: var(--indigo); font-size: 36px; font-weight: 800; display: grid; place-items: center; }
+  .flow .t { font-size: 36px; font-weight: 700; }
+  .flow .s { font-size: 26px; color: var(--muted); margin-top: 4px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+  .stat { background: #fff; border: 1px solid var(--hair); border-radius: 28px; padding: 30px; }
+  .stat .v { font-size: 64px; font-weight: 800; letter-spacing: -1px; }
+  .stat .l { font-size: 25px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  .pipeline { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+  .stage { background: #fff; border: 1px solid var(--hair); border-radius: 28px; padding: 28px 32px; display: flex; gap: 26px; align-items: flex-start; }
+  .stage .tag { flex: none; font-size: 22px; font-weight: 800; color: #fff; background: var(--indigo); padding: 8px 16px; border-radius: 12px; margin-top: 4px; }
+  .stage .t { font-size: 34px; font-weight: 800; }
+  .stage .s { font-size: 26px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  /* chart */
+  .legend { display: flex; gap: 34px; font-size: 26px; color: var(--ink); margin-top: 40px; }
+  .legend span { display: inline-flex; align-items: center; gap: 12px; }
+  .sw { width: 22px; height: 22px; border-radius: 4px; display: inline-block; }
+  .bars { display: flex; flex-direction: column; gap: 40px; margin-top: 34px; }
+  .group .name { font-size: 30px; font-weight: 700; }
+  .group .sub { font-size: 23px; color: var(--muted); margin: 2px 0 14px; }
+  .bar { display: flex; align-items: center; gap: 16px; height: 44px; }
+  .bar + .bar { margin-top: 2px; }
+  .track { flex: 1; height: 44px; position: relative; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .val { width: 110px; text-align: right; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .val.muted { color: var(--muted); font-weight: 600; }
+  .note { font-size: 24px; color: var(--muted); line-height: 1.45; margin-top: 36px; padding: 22px 26px; background: #fff; border-radius: 20px; border: 1px solid var(--hair); }
+  .links { display: flex; flex-direction: column; gap: 18px; margin-top: 46px; }
+  .link { display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,.12); border-radius: 22px; padding: 22px 28px; font-size: 30px; }
+  .link b { min-width: 190px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide dark">
+  <svg class="watermark" viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg>
+  <div class="kicker">Ushaar · open-source</div>
+  <h1>I built an AI that warns you about scam SMS before you tap.</h1>
+  <p class="lead">It runs entirely on your phone. No internet. No message ever leaves the device.</p>
+  <div class="chips"><span class="chip">English</span><span class="chip">हिंदी</span><span class="chip">Hinglish</span><span class="chip">தமிழ்</span><span class="chip">Tanglish</span></div>
+  <div style="display:flex; gap:30px; margin-top:54px; align-items:flex-start;">
+    <div class="phone" style="width:470px; height:530px; overflow:hidden; border-bottom-left-radius:0; border-bottom-right-radius:0; -webkit-mask-image:linear-gradient(#000 82%, transparent);"><div class="screen"><img src="img/hero.png" alt="Ushaar home screen"><img src="img/checkCard.png" alt="Check a message"></div></div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:22px; padding-top:30px;">
+      <div class="pill"><span class="dot"></span>Protection is on</div>
+      <div style="font-size:30px; line-height:1.45; color:rgba(255,255,255,.85);">A 2B open model, adapted with <b>Adaption</b>, checks every new SMS in about 4 seconds.</div>
+      <div style="font-size:30px; font-weight:800;">Swipe →</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide light">
+  <div class="kicker">The problem</div>
+  <h2>People who get scammed don't ask ChatGPT.</h2>
+  <p class="lead">They don't know it's a scam. By the time they're suspicious, they've already tapped the link, shared the OTP or paid the "fee".</p>
+  <div style="margin-top:44px; display:flex; flex-direction:column; gap:18px;">
+    <div class="sms"><div class="from">+91 98765 43210</div><div class="body">Dear customer your SBI a/c will be blocked today. Update PAN now: sbi-kyc.top/u</div></div>
+    <div class="sms"><div class="from">+91 90031 22841</div><div class="body">Hi sir, part time job irukku. Daily 3000 to 8000 earn pannalam. YouTube video like pannunga podhum.</div></div>
+    <div class="sms"><div class="from">+91 81234 56789</div><div class="body">ALERT: Your electricity connection will be disconnected tonight at 9:30 PM. Call electricity officer immediately.</div></div>
+  </div>
+  <p class="lead" style="color:var(--ink); font-weight:700; margin-top:34px;">Protection has to act automatically, on every message, before the click.</p>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3. How it works -->
+<section class="slide light">
+  <div class="kicker">How it works</div>
+  <h2>A scam SMS arrives. Ushaar warns you within seconds.</h2>
+  <div class="flow">
+    <div class="row"><div class="num">1</div><div><div class="t">An SMS arrives</div><div class="s">Ushaar reads it in the background. You don't do anything.</div></div></div>
+    <div class="row"><div class="num">2</div><div><div class="t">The AI checks it on your phone</div><div class="s">Sender, links and wording, in about 4 seconds, fully offline.</div></div></div>
+    <div class="row"><div class="num">3</div><div><div class="t">You're warned before you tap</div><div class="s">Tap the warning to see why, and call 1930 if you lost money.</div></div></div>
+  </div>
+  <div style="margin-top:54px; border-radius:32px; overflow:hidden; box-shadow:0 30px 60px rgba(16,24,40,.25);"><img src="img/notification.png" style="width:100%; display:block;" alt="Real Ushaar warning notification on Android"></div>
+  <div style="font-size:23px; color:var(--muted); margin-top:16px;">Real notification from the app on Android 16.</div>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4. What you see -->
+<section class="slide light" style="flex-direction:row; gap:50px; align-items:center;">
+  <div style="flex:1;">
+    <div class="kicker">What you see</div>
+    <h2 style="font-size:58px;">Not just "scam". It tells you why.</h2>
+    <p class="lead" style="font-size:30px;">The scam type, every red flag it found, and exactly what to do next, in plain words.</p>
+    <p class="lead" style="font-size:30px;">One tap opens the dialer for India's cyber fraud helpline, <b style="color:var(--ink)">1930</b>.</p>
+  </div>
+  <div class="phone" style="width:470px; flex:none;"><div class="screen"><img src="img/scamResult.png" alt="Ushaar scam result"></div></div>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5. Built with Adaption -->
+<section class="slide light">
+  <div class="kicker">How I built it</div>
+  <h2>From a written spec to a phone model, with Adaption.</h2>
+  <div class="pipeline">
+    <div class="stage"><span class="tag">DATA</span><div><div class="t">Adaptive Data</div><div class="s">8,250 labelled SMS across 17 scam types and 11 genuine types, in 6 language variants. Each written by one model and checked by another.</div></div></div>
+    <div class="stage"><span class="tag">TRAIN</span><div><div class="t">AutoScientist</div><div class="s">Three training runs on Qwen3.5-2B. The first two scored about 71 F1 on the hard test set; the third, with more targeted data, became the release.</div></div></div>
+    <div class="stage"><span class="tag">SHIP</span><div><div class="t">On-device release</div><div class="s">Quantised to a 1.3 GB file that runs on the phone's CPU with llama.cpp. A grammar forces valid answers every time.</div></div></div>
+    <div class="stage"><span class="tag">OPEN</span><div><div class="t">Open weights and data</div><div class="s">Model, datasets and benchmarks on Hugging Face and Kaggle. Code and Android app on GitHub.</div></div></div>
+  </div>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6. Honest results -->
+<section class="slide light">
+  <div class="kicker">Results</div>
+  <h2 style="font-size:58px;">Better than the baselines everywhere, honest about the gap.</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--indigo)"></i>Ushaar (on-phone model)</span>
+    <span><i class="sw" style="background:var(--base)"></i>Keyword-pattern baseline (TF-IDF)</span>
+  </div>
+  <div class="bars">
+    <div class="group"><div class="name">Hard test set</div><div class="sub">227 AI-written messages, 6 languages, untouched until the end</div>
+      <div class="bar"><div class="track"><div class="fill" style="width:99.5%; background:var(--indigo)"></div></div><div class="val">99.5</div></div>
+      <div class="bar"><div class="track"><div class="fill" style="width:94.1%; background:var(--base)"></div></div><div class="val muted">94.1</div></div>
+    </div>
+    <div class="group"><div class="name">Indian SMS from a third-party dataset</div><div class="sub">1,193 messages in English, Hindi, Hinglish, Tanglish</div>
+      <div class="bar"><div class="track"><div class="fill" style="width:90.8%; background:var(--indigo)"></div></div><div class="val">90.8</div></div>
+      <div class="bar"><div class="track"><div class="fill" style="width:78.6%; background:var(--base)"></div></div><div class="val muted">78.6</div></div>
+    </div>
+    <div class="group"><div class="name">Real reported SMS, sealed test</div><div class="sub">1,437 messages people reported worldwide, scored once</div>
+      <div class="bar"><div class="track"><div class="fill" style="width:63.7%; background:var(--indigo)"></div></div><div class="val">63.7</div></div>
+      <div class="bar"><div class="track"><div class="fill" style="width:45.4%; background:var(--base)"></div></div><div class="val muted">45.4</div></div>
+    </div>
+  </div>
+  <div class="note">Scores are warn F1 (0–100). Same instructions, untrained: false alarms on <b style="color:var(--ink)">49%</b> of genuine messages. Ushaar: <b style="color:var(--ink)">0%</b>. On real-world SMS it still misses about half the scams, so the next model trains on 7,166 real messages.</div>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7. CTA -->
+<section class="slide dark">
+  <svg class="watermark" viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg>
+  <div class="kicker">Open and free</div>
+  <h1 style="font-size:76px;">Use it. Build it into your app. Make it better.</h1>
+  <p class="lead">Everything is open: the model, the data, the benchmarks and the Android app.</p>
+  <div class="links">
+    <div class="link"><b>GitHub</b>github.com/16-kalai/ushaar</div>
+    <div class="link"><b>Hugging Face</b>huggingface.co/Kalv/ushaar-qwen3.5-2b</div>
+    <div class="link"><b>Kaggle</b>kaggle.com/models/quantumcrew/ushaar</div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px;">
+    <div class="link" style="flex-direction:column; align-items:flex-start; gap:4px;"><b style="font-size:46px; min-width:0;">~4 s</b><span style="font-size:23px; opacity:.8;">per message</span></div>
+    <div class="link" style="flex-direction:column; align-items:flex-start; gap:4px;"><b style="font-size:46px; min-width:0;">1.3 GB</b><span style="font-size:23px; opacity:.8;">model on phone</span></div>
+    <div class="link" style="flex-direction:column; align-items:flex-start; gap:4px;"><b style="font-size:46px; min-width:0;">0</b><span style="font-size:23px; opacity:.8;">messages uploaded</span></div>
+    <div class="link" style="flex-direction:column; align-items:flex-start; gap:4px;"><b style="font-size:46px; min-width:0;">5</b><span style="font-size:23px; opacity:.8;">languages</span></div>
+  </div>
+  <p class="lead" style="margin-top:44px;">Built for the Adaptive Intelligence Challenge by Adaption × HackCulture.</p>
+  <div class="foot"><span class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg></span>Ushaar</span><span>7 / 7</span></div>
+</section>
+
+<script>
+  // carousel.html#3 shows only slide 3, for exporting one image per slide.
+  const n = parseInt(location.hash.slice(1), 10);
+  if (n) document.querySelectorAll('.slide').forEach((el, i) => { if (i + 1 !== n) el.remove(); });
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    // Renders Compose screens to PNG on the JVM (no emulator): ./gradlew recordPaparazziDebug
+    alias(libs.plugins.paparazzi)
 }
 
 // llama.cpp checkout pinned to v1.1.1 (commit 1579b02). Set llama.cpp.dir in local.properties.

@@ -20,8 +20,9 @@ class ScanWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             val verdict = result.verdict
             Log.i(TAG, "checked in ${result.millis} ms: ${verdict?.v ?: "no verdict"}")
             if (verdict != null && verdict.warns) {
-                WarningLog.add(applicationContext, WarningLog.Entry(System.currentTimeMillis(), sender, body, verdict))
-                Notifications.warn(applicationContext, sender, body, verdict, classifier.resources)
+                val at = System.currentTimeMillis()
+                WarningLog.add(applicationContext, WarningLog.Entry(at, sender, body, verdict))
+                Notifications.warn(applicationContext, at, sender, body, verdict, classifier.resources)
             }
             Result.success()
         } catch (e: Exception) {

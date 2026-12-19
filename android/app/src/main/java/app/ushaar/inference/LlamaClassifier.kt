@@ -57,7 +57,9 @@ class LlamaClassifier private constructor(private val appContext: Context) {
         val file = ModelStore.modelFile(appContext)
         check(file.exists()) { "model not installed" }
         NativeBridge.init(appContext.applicationInfo.nativeLibraryDir)
-        val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+        // Leave one core for the UI and the rest of the phone: with every core busy, any preemption
+        // stalls all llama threads at their sync points and a check can take 10x longer.
+        val threads = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(2, 4)
         handle = NativeBridge.load(file.absolutePath, threads, N_CTX)
         check(handle != 0L) { "model failed to load" }
         Log.i(TAG, "model loaded with $threads threads")
